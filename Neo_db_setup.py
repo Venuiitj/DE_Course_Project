@@ -37,5 +37,5 @@ class VideoGraphDatabase:
             return connected_videos
 
 if __name__ == "__main__":
-    neo4j_importer = VideoGraphDatabase(uri="bolt://localhost:7687", user="neo4j", password="Rey@nsh4")
+    neo4j_importer = VideoGraphDatabase(uri="bolt://localhost:7687", user="neo4j", password="12345678")
     neo4j_importer.connect()

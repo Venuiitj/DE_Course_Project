@@ -70,10 +70,10 @@ class VideoSearchScreen(Screen):
         search_query = self.perform_search()
         mongo_var = VideoMongoDatabase(database_name='Course_Project')
         result = mongo_var.perform_search(search_query)
-        sql_var = VideoDatabase(user="root", password="Rey@nsh4", database="Course_Project")
+        sql_var = VideoDatabase(user="root", password="12345678", database="Course_Project")
         primary_video_id = []
         primary_video_id = result[0]['videoInfo']['id']
-        Neo_var = VideoGraphDatabase(uri="bolt://localhost:7687", user="neo4j", password="Rey@nsh4")
+        Neo_var = VideoGraphDatabase(uri="bolt://localhost:7687", user="neo4j", password="12345678")
         other_video_ids = []
         other_video_ids = Neo_var.get_most_connected_videos(primary_video_id)
         req_video_ids = []
@@ -226,9 +226,9 @@ class SearchResultScreen(Screen):
 class VideoSearchApp(App):
     def build(self):
         sm = ScreenManager()
-        video_db = VideoDatabase(user='root', password='Rey@nsh4', database='Course_Project')
+        video_db = VideoDatabase(user='root', password='12345678', database='Course_Project')
         video_mongo_db = VideoMongoDatabase(database_name='Course_Project')
-        neo_var = VideoGraphDatabase(uri="bolt://localhost:7687", user="neo4j", password="Rey@nsh4")
+        neo_var = VideoGraphDatabase(uri="bolt://localhost:7687", user="neo4j", password="12345678")
         search_screen = VideoSearchScreen(video_db=video_db, video_mongo_db=video_mongo_db, neo_var=neo_var, name='search')
         result_screen = SearchResultScreen(name='result')
         sm.add_widget(search_screen)
